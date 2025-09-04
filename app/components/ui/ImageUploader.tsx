@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 interface ImageUploaderProps {
   onImageUpload: (file: File) => void;
-  uploadedImage?: string;
+  uploadedImage?: string | null;
   onRemoveImage?: () => void;
   variant?: 'default';
 }
@@ -65,14 +65,13 @@ export default function ImageUploader({
   }
 
   return (
-    <motion.div
+    <div
       {...getRootProps()}
       className={`
         card p-8 text-center cursor-pointer transition-all duration-200 
         ${isDragActive || isDragging ? 'border-purple-500 bg-purple-500/10 glow-purple' : 'border-dark-border hover:border-purple-400'}
+        hover:scale-[1.02] active:scale-[0.98]
       `}
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
     >
       <input {...getInputProps()} />
       
@@ -116,6 +115,6 @@ export default function ImageUploader({
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
