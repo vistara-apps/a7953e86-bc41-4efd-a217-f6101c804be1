@@ -1,10 +1,12 @@
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY,
-  baseURL: "https://openrouter.ai/api/v1",
-  dangerouslyAllowBrowser: true,
-});
+function getOpenAIClient() {
+  return new OpenAI({
+    apiKey: process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY || 'dummy-key-for-build',
+    baseURL: "https://openrouter.ai/api/v1",
+    dangerouslyAllowBrowser: true,
+  });
+}
 
 export async function generateAdCopy(platform: string, productDescription: string, targetAudience: string) {
   const prompt = `Generate compelling ad copy for ${platform} about ${productDescription} targeting ${targetAudience}. 
@@ -17,6 +19,7 @@ export async function generateAdCopy(platform: string, productDescription: strin
   Make it engaging, platform-specific, and conversion-focused.`;
 
   try {
+    const openai = getOpenAIClient();
     const response = await openai.chat.completions.create({
       model: 'google/gemini-2.0-flash-001',
       messages: [
@@ -56,6 +59,7 @@ export async function generateImagePrompt(productDescription: string, style: str
   Return just the image prompt text, no JSON.`;
 
   try {
+    const openai = getOpenAIClient();
     const response = await openai.chat.completions.create({
       model: 'google/gemini-2.0-flash-001',
       messages: [
